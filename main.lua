@@ -1,32 +1,53 @@
+-- Score
+local score = 0
+
+-- Paddle
 local paddlex = 250
 local paddlespeed = 300
 local ballspeedx = 200
 local ballspeedy = -200
 
 -- Ball Destruction
-local brickx = 300
-local bricky = 100
 local brickwidth = 60
 local brickheight = 30
-local brickvisible = true
 
 function love.load()
   x, y = 400, 400
+
+  --New Brick
+  bricks = {}
+
+  for row = 1, 4 do
+    for column = 1, 10 do
+
+      local newBrick = {
+        x = 70 + (column - 1) * 70,
+        y = 70 + (row -1) * 40,
+        visible = true
+      }
+      table.insert(bricks, newBrick)
+    end
+  end
 end
 
 function love.draw()
+-- Score
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.print("Score: " .. score, score * 0, 0)
+
 -- Circle
   love.graphics.setColor(0.91, 0.29, 0.6)
   love.graphics.circle("fill", x, y, 24)
+
 -- Paddle Bouncer
   love.graphics.setColor(0.91, 0.29, 0.6)
-  love.graphics.rectangle("fill", paddlex, 530, 200, 20)
--- Blocks
-  love.graphics.setColor(0.91, 0.29, 0.6)
-  love.graphics.rectangle("fill", 300, 100, 60, 30)
+  love.graphics.rectangle("fill", paddlex, 520, 200, 20)
 
-  if brickvisible then
-    love.graphics.rectangle("fill", brickx, bricky, brickwidth, brickheight)
+-- Bricks
+  for i, brick in ipairs(bricks) do
+    if brick.visible then
+      love.graphics.rectangle("fill", brick.x, brick.y, brickwidth, brickheight)
+    end
   end
 end
 
@@ -49,27 +70,41 @@ function love.update(dt)
   x = x + ballspeedx * dt
   y = y + ballspeedy * dt
   -- Ball Bounce Effect
-  if x + 24 > 800 or x - 24 < 0 then
-    ballspeedx = -ballspeedx
+  if x + 24 > 800 then
+    x = 776
+    ballspeedx = -math.abs(ballspeedx)
+  end
+  if x - 24 < 0 then
+    x = 24
+    ballspeedx = math.abs(ballspeedx)
   end
   if y - 24 < 0 then
-    ballspeedy = -ballspeedy
+    y = 24
+    ballspeedy = math.abs(ballspeedy)
   end
   -- Bounce Off Paddle
   if (x + 24 > paddlex) and
    (x - 24 < paddlex + 200) and
-   (y + 24 > 500) and
-   (y - 24 < 520) then
+   (y + 24 > 520) and
+   (y - 24 < 540) then
     ballspeedy = -math.abs(ballspeedy)
   end
-  -- Brick and Ball
-    if brickvisible then
-      if (x + 24 > brickx) and
-      (x - 24 < brickx + 200) and
-      (y + 24 > bricky) and
-      (y - 24 < bricky + brickheight) then
-      ballspeedy = -ballspeedy
-      brickvisible = false
+    --- Brick and Ball
+  for i, brick in ipairs(bricks) do
+    if brick.visible then
+        if (x + 24 > brick.x) and
+           (x - 24 < brick.x + brickwidth) and
+           (y + 24 > brick.y) and
+           (y - 24 < brick.y + brickheight) then
+
+            brick.visible = false
+        score = score + 1
+            ballspeedy = -ballspeedy
+        end
     end
+end
+  -- GameOver
+  if y -24 > 600 then
+    print("Game Over")
   end
 end
