@@ -1,6 +1,10 @@
 # Breakout
 
-Coming Soon.
+[![Breakout](https://cupid.hackclub.com/api/games/4bgf3vn8rc/thumbnail.png?v=2e169aa48af8)](https://cupid.hackclub.com/play/4bgf3vn8rc)
+
+A Simple game inspired by Attari BreakOut!
+
+Use Arrows and A/D to move
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/4bgf3vn8rc)**
 

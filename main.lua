@@ -1,3 +1,6 @@
+-- Game Over Screen
+local gameover = false
+
 -- Lives
 local lives = 3
 
@@ -56,9 +59,24 @@ function love.draw()
       love.graphics.rectangle("fill", brick.x, brick.y, brickwidth, brickheight)
     end
   end
+
+  -- Gameover Screen
+  if gameover then
+    love.graphics.setColor(0, 0, 0, 0.8)
+    love.graphics.rectangle("fill", 0, 0, 800, 600)
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.printf("GAME OVER", 0, 230, 800, "center")
+    love.graphics.printf("Final Score: " .. score, 0, 350, 80, "center")
+    love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
+  end
 end
 
 function love.update(dt)
+  -- Game Over Handling
+  if gameover then
+    return
+  end
+
   -- Paddle Movements
   if love.keyboard.isDown("right") then
     paddlex = paddlex + paddlespeed * dt
@@ -114,7 +132,7 @@ end
   if y -24 > 600 then
     lives = lives - 1
     if lives <= 0 then
-      print("Game Over")
+      gameover = true
     else
       x = 400
       y = 400
@@ -122,4 +140,21 @@ end
       ballspeedy = -200
     end
   end
+end
+
+function resetGame()
+  lives = 3
+  score = 0
+  x = 400
+  y = 400
+  paddlex = 250
+  ballspeedx = 200
+  ballspeedy = -200
+  gameover = false
+end
+
+function love.keypressed(key)
+  if key == "r" and gameover then
+      resetGame()
+    end
 end
