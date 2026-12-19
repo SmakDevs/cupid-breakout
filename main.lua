@@ -18,6 +18,12 @@ local brickwidth = 60
 local brickheight = 30
 
 function love.load()
+  paddle = love.audio.newSource("sfx/paddle.wav", "static")
+  GameOv = love.audio.newSource("sfx/Gameov.wav", "static")
+  backmusic = love.audio.newSource("music/song.wav", "stream")
+  backmusic:setLooping(true)
+  backmusic:setVolume(0.4)
+  backmusic:play()
   x, y = 400, 400
 
   --New Brick
@@ -62,6 +68,7 @@ function love.draw()
 
   -- Gameover Screen
   if gameover then
+    love.audio.play(GameOv)
     love.graphics.setColor(0, 0, 0, 0.8)
     love.graphics.rectangle("fill", 0, 0, 800, 600)
     love.graphics.setColor(1, 1, 1)
@@ -118,6 +125,7 @@ function love.update(dt)
    (x - 24 < paddlex + 200) and
    (y + 24 > 520) and
    (y - 24 < 540) then
+    love.audio.play(paddle)
     ballspeedy = -math.abs(ballspeedy)
   end
     --- Brick and Ball
