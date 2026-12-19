@@ -1,3 +1,6 @@
+-- Lives
+local lives = 3
+
 -- Score
 local score = 0
 
@@ -31,9 +34,13 @@ function love.load()
 end
 
 function love.draw()
--- Score
+-- Lives and Score
+  love.graphics.push()
+  love.graphics.origin()
   love.graphics.setColor(1, 1, 1)
-  love.graphics.print("Score: " .. score, score * 0, 0)
+  love.graphics.print("Score: " .. score, 20, 20, 0)
+  love.graphics.print("Lives: " .. lives, 20, 50, 0)
+  love.graphics.pop()
 
 -- Circle
   love.graphics.setColor(0.91, 0.29, 0.6)
@@ -103,8 +110,16 @@ function love.update(dt)
         end
     end
 end
-  -- GameOver
+  -- Game Over
   if y -24 > 600 then
-    print("Game Over")
+    lives = lives - 1
+    if lives <= 0 then
+      print("Game Over")
+    else
+      x = 400
+      y = 400
+      ballspeedx = 200
+      ballspeedy = -200
+    end
   end
 end
