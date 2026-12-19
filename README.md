@@ -1,10 +1,11 @@
 # Breakout
 
-[![Breakout](https://cupid.hackclub.com/api/games/4bgf3vn8rc/thumbnail.png?v=2110e41ccf42)](https://cupid.hackclub.com/play/4bgf3vn8rc)
+[![Breakout](https://cupid.hackclub.com/api/games/4bgf3vn8rc/thumbnail.png?v=1c0ec393d754)](https://cupid.hackclub.com/play/4bgf3vn8rc)
 
 A Simple game inspired by Attari BreakOut!
 
-Use Arrows and A/D to move
+Use the arrow keys and A/D to move
+Current Version: Demo 1.0
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/4bgf3vn8rc)**
 

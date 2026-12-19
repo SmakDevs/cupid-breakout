@@ -1,0 +1,29 @@
+Things I have to add in Update 1
+
+Game Features.
+1. Win Screen
+2. Game Over Screen Updated
+3. Main Menu (I'll see if I can make one)
+4. Next Level Screen
+
+Game Mechanics.
+1. Levels (At least 2 levels)
+2. Game Modes (Probably will just add a menu, not full Modes)
+3. UI Changes
+4. Press2Start Font
+
+Bugs right now.
+1. Game Ball sometimes does unexpected things with bricks
+2. Game does not end or proceed after all bricks are destroyed
+3. Didn't encounter any others yet
+
+What the Game Lacks.
+1. The game has no sound effects
+2. The game has no background music
+3. The game has no level system
+4. The game has no Modes
+5. The game has no leaderboard
+6. The game lacks a better UI
+7. The game isn't colorful
+8. The game doesn't have powerups
+9. The game doesn't have special abilities
