@@ -84,6 +84,12 @@ function love.update(dt)
   if love.keyboard.isDown("left") then
     paddlex = paddlex - paddlespeed * dt
   end
+  if love.keyboard.isDown("d") then
+    paddlex = paddlex + paddlespeed * dt
+  end
+  if love.keyboard.isDown("a") then
+    paddlex = paddlex - paddlespeed * dt
+  end
   -- Paddle Limits
   if paddlex < 0 then
     paddlex = 0

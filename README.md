@@ -1,6 +1,6 @@
 # Breakout
 
-[![Breakout](https://cupid.hackclub.com/api/games/4bgf3vn8rc/thumbnail.png?v=2e169aa48af8)](https://cupid.hackclub.com/play/4bgf3vn8rc)
+[![Breakout](https://cupid.hackclub.com/api/games/4bgf3vn8rc/thumbnail.png?v=2110e41ccf42)](https://cupid.hackclub.com/play/4bgf3vn8rc)
 
 A Simple game inspired by Attari BreakOut!
 
