@@ -1,3 +1,6 @@
+-- Main menu
+local gameState = "menu"
+
 -- Game Over/Win Screen
 local gameover = false
 local gameOverSoundPlayed = false
@@ -20,6 +23,9 @@ local brickwidth = 60
 local brickheight = 30
 
 function love.load()
+  bigfont = love.graphics.newFont("PressStart2P-Regular.ttf", 56)
+  smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
+  smallfont2 = love.graphics.newFont("PressStart2P-Regular.ttf", 10)
   paddle = love.audio.newSource("sfx/paddle.wav", "static")
   GameOv = love.audio.newSource("sfx/Gameov.wav", "static")
   backmusic = love.audio.newSource("music/song.wav", "stream")
@@ -44,10 +50,21 @@ function love.load()
 end
 
 function love.draw()
+-- Menu
+  if gameState == "menu" then
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.setFont(bigfont)
+    love.graphics.printf("Main Menu", 0, 200, 800, "center")
+    love.graphics.setFont(smallfont)
+    love.graphics.printf("PLAY", 0, 300, 800, "center")
+    love.graphics.printf("THEMES", 0, 360, 800, "center")
+  elseif gameState == "playing" then
+  end
 -- Lives and Score
   love.graphics.push()
   love.graphics.origin()
   love.graphics.setColor(1, 1, 1)
+  love.graphics.setFont(smallfont2)
   love.graphics.print("Score: " .. score, 20, 20, 0)
   love.graphics.print("Lives: " .. lives, 20, 50, 0)
   love.graphics.pop()
