@@ -1,3 +1,5 @@
+-- Ball Lauch Mechanic
+local balllaunched = false
 -- Main menu
 local gameState = "menu"
 local Menu = require("menu")
@@ -134,8 +136,13 @@ function love.update(dt)
     paddlex = 800 - 200
   end
   -- Ball Movement
-  x = x + ballspeedx * dt
-  y = y + ballspeedy * dt
+  if balllaunched then
+    x = x + ballspeedx * dt
+    y = y + ballspeedy * dt
+  else
+    x = paddlex + 120
+    y = 496
+  end
   -- Ball Bounce Effect
   if x + 24 > 800 then
     x = 776
@@ -222,6 +229,9 @@ function resetGame()
 end
 
 function love.keypressed(key)
+  if key == "space" and not balllaunched and gameState == "playing" then
+    balllaunched = true
+  end
   if key == "r" and (gameover or winscreen) then
       resetGame()
     end
