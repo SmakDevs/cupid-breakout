@@ -30,7 +30,7 @@ local lives = 3
 
 -- Score
 local score = 0
-local winscore = 4
+local winscore = 40
 local winscore2 = 50
 
 -- Paddle & Ball
@@ -227,7 +227,7 @@ end
   -- Game Over/Win
   if score == winscore and level == 1 then
     level = 2
-    levelmessgaetime = 5
+    levelmessgaetime = 3.5
     currentbackground = {0.1, 0.02, 0.2}
     ballspeed2x = 2
     ballspeedx = ballspeedx * ballspeed2x
