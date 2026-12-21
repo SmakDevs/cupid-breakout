@@ -1,3 +1,6 @@
+-- Levels
+local level = 2
+local ballspeed2x = 1
 -- Bricks Colors
 local brickColor = {
   {0.22, 1, 0.08}, --Green
@@ -26,8 +29,9 @@ local lives = 3
 -- Score
 local score = 0
 local winscore = 40
+local winscore2 = 50
 
--- Paddle
+-- Paddle & Ball
 local paddlex = 250
 local paddlespeed = 300
 local ballspeedx = 200
@@ -55,13 +59,16 @@ function love.load()
 
   --New Brick
   bricks = {}
-  for row = 1, 4 do
+  local row = 4
+  if level == 2 then
+    row = 5
+  end
+  for row = 1, row do
     for column = 1, 10 do
-
       local newBrick = {
         brickcolor = brickColor[math.random(1, #brickColor)],
         x = 70 + (column - 1) * 70,
-        y = 70 + (row -1) * 40,
+        y = 70 + (row - 1) * 40,
         visible = true
       }
       table.insert(bricks, newBrick)
@@ -182,7 +189,7 @@ function love.update(dt)
     y = 496
     ballspeedy = -math.abs(ballspeedy)
   end
-    --- Brick and Ball
+  --- Brick and Ball
   for i, brick in ipairs(bricks) do
     if brick.visible then
         if (x + 24 > brick.x) and
@@ -198,7 +205,28 @@ function love.update(dt)
     end
 end
   -- Game Over/Win
-  if score == winscore then
+  if score == winscore and level == 1 then
+    level = 2
+    ballspeed2x = 1.3
+    winscore = 90
+    ballspeedx = ballspeedx * ballspeed2x
+    ballspeedy = ballspeedy * ballspeed2x
+    balllaunched = false
+    x = 400
+    y = 400
+    bricks = {}
+    for row = 1, 5 do
+      for column = 1, 10 do
+        local newBrick = {
+          brickcolor = brickColor[math.random(1, #brickColor)],
+          x = 70 + (column - 1) * 70,
+          y = 70 + (row - 1) * 40,
+          visible = true
+        }
+        table.insert(bricks, newBrick)
+      end
+    end
+  elseif score == winscore then
     winscreen = true
   end
 -- Lives
@@ -210,13 +238,16 @@ end
     else
       x = 400
       y = 400
-      ballspeedx = 200
-      ballspeedy = -200
+      ballspeedx = 200 * ballspeed2x
+      ballspeedy = -200 * ballspeed2x
     end
   end
 end
 
 function resetGame()
+  level = 1
+  ballspeed2x = 1
+  winscore = 40
   lives = 3
   score = 0
   x = 400
@@ -229,9 +260,7 @@ function resetGame()
   winscreen = false
   gameOverSoundPlayed = false
 
-
   bricks = {}
-
   for row = 1, 4 do
     for column = 1, 10 do
       local newBrick = {
@@ -243,7 +272,6 @@ function resetGame()
       table.insert(bricks, newBrick)
     end
   end
-
   backmusic:stop()
   backmusic:play()
 end
