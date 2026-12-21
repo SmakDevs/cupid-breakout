@@ -1,5 +1,6 @@
 -- Main menu
 local gameState = "menu"
+local Menu = require("menu")
 
 -- Game Over/Win Screen
 local gameover = false
@@ -11,6 +12,7 @@ local lives = 3
 
 -- Score
 local score = 0
+local winscore = 40
 
 -- Paddle
 local paddlex = 250
@@ -23,6 +25,9 @@ local brickwidth = 60
 local brickheight = 30
 
 function love.load()
+  -- Menu
+  Menu.load()
+
   bigfont = love.graphics.newFont("PressStart2P-Regular.ttf", 56)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
   smallfont2 = love.graphics.newFont("PressStart2P-Regular.ttf", 10)
@@ -50,17 +55,11 @@ function love.load()
 end
 
 function love.draw()
--- Menu
+-- Menu Load
   if gameState == "menu" then
-    love.graphics.setColor(1, 1, 1)
-    love.graphics.setFont(bigfont)
-    love.graphics.printf("Main Menu", 0, 200, 800, "center")
-    love.graphics.setFont(smallfont)
-    love.graphics.printf("PLAY", 0, 300, 800, "center")
-    love.graphics.printf("THEMES", 0, 360, 800, "center")
+    Menu.draw()
   elseif gameState == "playing" then
-  end
--- Lives and Score
+    -- Lives and Score
   love.graphics.push()
   love.graphics.origin()
   love.graphics.setColor(1, 1, 1)
@@ -100,6 +99,7 @@ function love.draw()
     love.graphics.printf("GAME OVER", 0, 230, 800, "center")
     love.graphics.printf("Final Score: " .. score, 0, 300, 800, "center")
     love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
+  end
   end
 end
 
@@ -175,7 +175,7 @@ function love.update(dt)
     end
 end
   -- Game Over/Win
-  if score == 5 then
+  if score == winscore then
     winscreen = true
   end
 
@@ -225,4 +225,13 @@ function love.keypressed(key)
   if key == "r" and (gameover or winscreen) then
       resetGame()
     end
+end
+
+function love.mousepressed(x, y, button)
+  if gameState == "menu" then
+    local result = Menu.mousepressed(x, y, button)
+    if result == "playing" then
+      gameState = "playing"
+    end
+  end
 end
