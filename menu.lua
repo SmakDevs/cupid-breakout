@@ -6,6 +6,7 @@ local menuScreen = "menu"
 function Menu.load()
   bigfont = love.graphics.newFont("PressStart2P-Regular.ttf", 56)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
+  smallfont2 = love.graphics.newFont("PressStart2P-Regular.ttf", 10)
 end
 
 function Menu.draw()
@@ -14,7 +15,10 @@ function Menu.draw()
   love.graphics.printf("BREAKOUT", 0, 120, 800, "center")
   love.graphics.setFont(smallfont)
   love.graphics.printf("PLAY", 0, 300, 800, "center")
-  love.graphics.printf("THEMES", 0, 360, 800, "center")
+  love.graphics.printf("LEVELS", 0, 360, 800, "center")
+  love.graphics.printf("THEMES", 0, 420, 800, "center")
+  love.graphics.setFont(smallfont2)
+  love.graphics.printf("  Version 1.2", 0, 580, 800, "left")
 end
 
 function Menu.mousepressed(x, y, button)
