@@ -1,6 +1,8 @@
 -- Levels
-local level = 2
+local level = 1
 local ballspeed2x = 1
+local levelmessgaetime = 0
+local currentbackground = {0.05, 0.05, 0.05}
 -- Bricks Colors
 local brickColor = {
   {0.22, 1, 0.08}, --Green
@@ -28,7 +30,7 @@ local lives = 3
 
 -- Score
 local score = 0
-local winscore = 40
+local winscore = 4
 local winscore2 = 50
 
 -- Paddle & Ball
@@ -81,6 +83,8 @@ function love.draw()
   if gameState == "menu" then
     Menu.draw()
   elseif gameState == "playing" then
+-- Transcation
+    love.graphics.clear(currentbackground)
 -- Lives and Score
   love.graphics.push()
   love.graphics.origin()
@@ -126,6 +130,17 @@ function love.draw()
     love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
   end
   end
+  -- Message Transcation Text
+  if gameState == "playing" and levelmessgaetime > 0 then
+    love.graphics.setColor(0, 0, 0, 0.85)
+    love.graphics.rectangle("fill", 0, 0, 800, 600)
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.setFont(bigfont)
+    love.graphics.printf("LEVEL 2", 0, 200, 800, "center")
+    love.graphics.setFont(smallfont)
+    love.graphics.printf("Speed Increased 2X!", 0, 300, 800, "center")
+    love.graphics.printf("50 Bricks to destroy", 0, 350, 800, "center")
+  end
 end
 
 function love.update(dt)
@@ -135,6 +150,11 @@ function love.update(dt)
       love.audio.play(GameOv)
       gameOverSoundPlayed = true
     end
+    return
+  end
+
+  if levelmessgaetime > 0 then
+    levelmessgaetime = levelmessgaetime - dt
     return
   end
 
@@ -207,8 +227,9 @@ end
   -- Game Over/Win
   if score == winscore and level == 1 then
     level = 2
-    ballspeed2x = 1.3
-    winscore = 90
+    levelmessgaetime = 5
+    currentbackground = {0.1, 0.02, 0.2}
+    ballspeed2x = 2
     ballspeedx = ballspeedx * ballspeed2x
     ballspeedy = ballspeedy * ballspeed2x
     balllaunched = false
@@ -226,7 +247,7 @@ end
         table.insert(bricks, newBrick)
       end
     end
-  elseif score == winscore then
+  elseif score == winscore + winscore2 then
     winscreen = true
   end
 -- Lives
@@ -247,6 +268,8 @@ end
 function resetGame()
   level = 1
   ballspeed2x = 1
+  levelmessgaetime = 0
+  currentbackground = {0.05, 0.05, 0.05}
   winscore = 40
   lives = 3
   score = 0
