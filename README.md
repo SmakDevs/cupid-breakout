@@ -5,7 +5,7 @@
 A Simple game inspired by Attari BreakOut!
 
 Use the arrow keys and A/D to move
-Current Version: Demo 1.0
+Current Version: 1.2
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/4bgf3vn8rc)**
 

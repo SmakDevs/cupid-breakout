@@ -50,6 +50,7 @@ function love.load()
   backmusic:setLooping(true)
   backmusic:setVolume(0.4)
   backmusic:play()
+  love.graphics.setBackgroundColor(0.03, 0.05, 0.11)
   x, y = 400, 400
 
   --New Brick
@@ -87,8 +88,8 @@ function love.draw()
   love.graphics.circle("fill", x, y, 20)
 
 -- Paddle Bouncer
-  love.graphics.setColor(1, 1, 1)
-  love.graphics.rectangle("fill", paddlex, 520, 200, 20)
+  love.graphics.setColor(0, 0.9, 1)
+  love.graphics.rectangle("fill", paddlex, 520, 200, 20, 10, 10)
 
 -- Bricks
   for i, brick in ipairs(bricks) do
