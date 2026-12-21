@@ -88,7 +88,7 @@ end
 
 function love.update(dt)
   -- Game Over Handling
-  if gameover then
+  if gameover or winscreen then
     if not gameOverSoundPlayed then
       love.audio.play(GameOv)
       gameOverSoundPlayed = true
@@ -158,7 +158,7 @@ function love.update(dt)
     end
 end
   -- Game Over/Win
-  if score == 40 then
+  if score == 5 then
     winscreen = true
   end
 
@@ -184,6 +184,7 @@ function resetGame()
   ballspeedx = 200
   ballspeedy = -200
   gameover = false
+  winscreen = false
   gameOverSoundPlayed = false
 
   bricks = {}
