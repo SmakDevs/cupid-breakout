@@ -1,5 +1,7 @@
--- Game Over Screen
+-- Game Over/Win Screen
 local gameover = false
+local gameOverSoundPlayed = false
+local winscreen = false
 
 -- Lives
 local lives = 3
@@ -28,7 +30,6 @@ function love.load()
 
   --New Brick
   bricks = {}
-
   for row = 1, 4 do
     for column = 1, 10 do
 
@@ -65,15 +66,22 @@ function love.draw()
       love.graphics.rectangle("fill", brick.x, brick.y, brickwidth, brickheight)
     end
   end
-
+  -- Win Screen
+  if winscreen then
+    love.graphics.setColor(0, 0, 0, 0.8)
+    love.graphics.rectangle("fill", 0, 0, 800, 600)
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.printf("You Win!", 0, 230, 800, "center")
+    love.graphics.printf("Your Score: " .. score, 0, 300, 800, "center")
+    love.graphics.printf("Press R to Replay", 0, 350, 800, "center")
+  end
   -- Gameover Screen
   if gameover then
-    love.audio.play(GameOv)
     love.graphics.setColor(0, 0, 0, 0.8)
     love.graphics.rectangle("fill", 0, 0, 800, 600)
     love.graphics.setColor(1, 1, 1)
     love.graphics.printf("GAME OVER", 0, 230, 800, "center")
-    love.graphics.printf("Final Score: " .. score, 0, 350, 80, "center")
+    love.graphics.printf("Final Score: " .. score, 0, 300, 800, "center")
     love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
   end
 end
@@ -81,6 +89,10 @@ end
 function love.update(dt)
   -- Game Over Handling
   if gameover then
+    if not gameOverSoundPlayed then
+      love.audio.play(GameOv)
+      gameOverSoundPlayed = true
+    end
     return
   end
 
@@ -124,8 +136,10 @@ function love.update(dt)
   if (x + 24 > paddlex) and
    (x - 24 < paddlex + 200) and
    (y + 24 > 520) and
-   (y - 24 < 540) then
+   (y - 24 < 540) and
+   ballspeedy > 0 then
     love.audio.play(paddle)
+    y = 496
     ballspeedy = -math.abs(ballspeedy)
   end
     --- Brick and Ball
@@ -137,12 +151,17 @@ function love.update(dt)
            (y - 24 < brick.y + brickheight) then
 
             brick.visible = false
-        score = score + 1
+            score = score + 1
             ballspeedy = -ballspeedy
+            break
         end
     end
 end
-  -- Game Over
+  -- Game Over/Win
+  if score == 40 then
+    winscreen = true
+  end
+
   if y -24 > 600 then
     lives = lives - 1
     if lives <= 0 then
@@ -165,10 +184,27 @@ function resetGame()
   ballspeedx = 200
   ballspeedy = -200
   gameover = false
+  gameOverSoundPlayed = false
+
+  bricks = {}
+
+  for row = 1, 4 do
+    for column = 1, 10 do
+      local newBrick = {
+        x = 70 + (column - 1) * 70,
+        y = 70 + (row -1) * 40,
+        visible = true
+      }
+      table.insert(bricks, newBrick)
+    end
+  end
+
+  backmusic:stop()
+  backmusic:play()
 end
 
 function love.keypressed(key)
-  if key == "r" and gameover then
+  if key == "r" and (gameover or winscreen) then
       resetGame()
     end
 end
