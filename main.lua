@@ -1,3 +1,14 @@
+-- Bricks Colors
+local brickColor = {
+  {0.22, 1, 0.08}, --Green
+  {0, 0.55, 1}, --Blue
+  {0, 0.9, 1}, --Cyan
+  {0.61, 0.19, 1}, -- Purple
+  {1, 0.08, 0.58}, -- Pink
+  {0.71, 1, 0}, -- Lime
+  {0, 0.56, 0.53}, -- Teal
+  {0.4, 0.2, 0.8} -- Voilet
+}
 -- Ball Lauch Mechanic
 local balllaunched = false
 -- Main menu
@@ -14,7 +25,7 @@ local lives = 3
 
 -- Score
 local score = 0
-local winscore = 40
+local winscore = 6
 
 -- Paddle
 local paddlex = 250
@@ -47,6 +58,7 @@ function love.load()
     for column = 1, 10 do
 
       local newBrick = {
+        brickcolor = brickColor[math.random(1, #brickColor)],
         x = 70 + (column - 1) * 70,
         y = 70 + (row -1) * 40,
         visible = true
@@ -61,7 +73,7 @@ function love.draw()
   if gameState == "menu" then
     Menu.draw()
   elseif gameState == "playing" then
-    -- Lives and Score
+-- Lives and Score
   love.graphics.push()
   love.graphics.origin()
   love.graphics.setColor(1, 1, 1)
@@ -71,16 +83,17 @@ function love.draw()
   love.graphics.pop()
 
 -- Circle
-  love.graphics.setColor(0.91, 0.29, 0.6)
-  love.graphics.circle("fill", x, y, 24)
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.circle("fill", x, y, 20)
 
 -- Paddle Bouncer
-  love.graphics.setColor(0.91, 0.29, 0.6)
+  love.graphics.setColor(1, 1, 1)
   love.graphics.rectangle("fill", paddlex, 520, 200, 20)
 
 -- Bricks
   for i, brick in ipairs(bricks) do
     if brick.visible then
+      love.graphics.setColor(unpack(brick.brickcolor))
       love.graphics.rectangle("fill", brick.x, brick.y, brickwidth, brickheight)
     end
   end
@@ -89,6 +102,7 @@ function love.draw()
     love.graphics.setColor(0, 0, 0, 0.8)
     love.graphics.rectangle("fill", 0, 0, 800, 600)
     love.graphics.setColor(1, 1, 1)
+    love.graphics.setFont(smallfont)
     love.graphics.printf("You Win!", 0, 230, 800, "center")
     love.graphics.printf("Your Score: " .. score, 0, 300, 800, "center")
     love.graphics.printf("Press R to Replay", 0, 350, 800, "center")
@@ -98,6 +112,7 @@ function love.draw()
     love.graphics.setColor(0, 0, 0, 0.8)
     love.graphics.rectangle("fill", 0, 0, 800, 600)
     love.graphics.setColor(1, 1, 1)
+    love.graphics.setFont(smallfont)
     love.graphics.printf("GAME OVER", 0, 230, 800, "center")
     love.graphics.printf("Final Score: " .. score, 0, 300, 800, "center")
     love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
@@ -185,9 +200,10 @@ end
   if score == winscore then
     winscreen = true
   end
-
+-- Lives
   if y -24 > 600 then
     lives = lives - 1
+    balllaunched = false
     if lives <= 0 then
       gameover = true
     else
@@ -207,15 +223,18 @@ function resetGame()
   paddlex = 250
   ballspeedx = 200
   ballspeedy = -200
+  balllaunched = false
   gameover = false
   winscreen = false
   gameOverSoundPlayed = false
+
 
   bricks = {}
 
   for row = 1, 4 do
     for column = 1, 10 do
       local newBrick = {
+        brickcolor = brickColor[math.random(1, #brickColor)],
         x = 70 + (column - 1) * 70,
         y = 70 + (row -1) * 40,
         visible = true
