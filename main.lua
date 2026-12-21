@@ -25,7 +25,7 @@ local lives = 3
 
 -- Score
 local score = 0
-local winscore = 6
+local winscore = 40
 
 -- Paddle
 local paddlex = 250
