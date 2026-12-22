@@ -2,17 +2,21 @@
 local level = 1
 local ballspeed2x = 1
 local levelmessgaetime = 0
-local currentbackground = {0.05, 0.05, 0.05}
+local currentbackground = {0.025, 0.03, 0.055}
 -- Bricks Colors
 local brickColor = {
-  {0.22, 1, 0.08}, --Green
-  {0, 0.55, 1}, --Blue
-  {0, 0.9, 1}, --Cyan
-  {0.61, 0.19, 1}, -- Purple
-  {1, 0.08, 0.58}, -- Pink
-  {0.71, 1, 0}, -- Lime
-  {0, 0.56, 0.53}, -- Teal
-  {0.4, 0.2, 0.8} -- Voilet
+  {0.25, 0.2, 0.8}, --Deep Indigo
+  {0, 0.35, 0.8}, --Deep Blue
+  {0, 0.65, 0.75}, --Dark Cyan
+  {0.45, 0.15, 0.75}, --Dark Purple
+  {0.8, 0.15, 0.35}, -- Dark Pink
+  {0.7, 0.1, 0.65}, --Megenta
+  {0.75, 0.15, 0.1}, --Dark Red
+  {0.8, 0.35, 0.05}, --Dark Orange
+  {0.75, 0.6, 0.05}, --Dark Yellow
+  {0.25, 0.65, 0.15}, --Dark Green
+  {0, 0.55, 0.45}, --Dark Teal
+  {0.35, 0.5, 0.64} --Steal Blue
 }
 -- Ball Lauch Mechanic
 local balllaunched = false
@@ -88,18 +92,18 @@ function love.draw()
 -- Lives and Score
   love.graphics.push()
   love.graphics.origin()
-  love.graphics.setColor(1, 1, 1)
+  love.graphics.setColor(0.75, 0.85, 1)
   love.graphics.setFont(smallfont2)
   love.graphics.print("Score: " .. score, 20, 20, 0)
   love.graphics.print("Lives: " .. lives, 20, 50, 0)
   love.graphics.pop()
 
 -- Circle
-  love.graphics.setColor(1, 1, 1)
+  love.graphics.setColor(0.9, 0.95, 1)
   love.graphics.circle("fill", x, y, 20)
 
 -- Paddle Bouncer
-  love.graphics.setColor(0, 0.9, 1)
+  love.graphics.setColor(0, 0.8, 0.95)
   love.graphics.rectangle("fill", paddlex, 520, 200, 20, 10, 10)
 
 -- Bricks
@@ -113,7 +117,7 @@ function love.draw()
   if winscreen then
     love.graphics.setColor(0, 0, 0, 0.8)
     love.graphics.rectangle("fill", 0, 0, 800, 600)
-    love.graphics.setColor(1, 1, 1)
+    love.graphics.setColor(0.75, 0.85, 1)
     love.graphics.setFont(smallfont)
     love.graphics.printf("You Win!", 0, 230, 800, "center")
     love.graphics.printf("Your Score: " .. score, 0, 300, 800, "center")
@@ -123,7 +127,7 @@ function love.draw()
   if gameover then
     love.graphics.setColor(0, 0, 0, 0.8)
     love.graphics.rectangle("fill", 0, 0, 800, 600)
-    love.graphics.setColor(1, 1, 1)
+    love.graphics.setColor(0.75, 0.85, 1)
     love.graphics.setFont(smallfont)
     love.graphics.printf("GAME OVER", 0, 230, 800, "center")
     love.graphics.printf("Final Score: " .. score, 0, 300, 800, "center")
@@ -134,7 +138,7 @@ function love.draw()
   if gameState == "playing" and levelmessgaetime > 0 then
     love.graphics.setColor(0, 0, 0, 0.85)
     love.graphics.rectangle("fill", 0, 0, 800, 600)
-    love.graphics.setColor(1, 1, 1)
+    love.graphics.setColor(0.75, 0.85, 1)
     love.graphics.setFont(bigfont)
     love.graphics.printf("LEVEL 2", 0, 200, 800, "center")
     love.graphics.setFont(smallfont)

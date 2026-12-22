@@ -18,7 +18,7 @@ function Menu.draw()
   love.graphics.printf("LEVELS", 0, 360, 800, "center")
   love.graphics.printf("THEMES", 0, 420, 800, "center")
   love.graphics.setFont(smallfont2)
-  love.graphics.printf("  Version 1.3", 0, 580, 800, "left")
+  love.graphics.printf("  Version 1.4", 0, 580, 800, "left")
 end
 
 function Menu.mousepressed(x, y, button)
